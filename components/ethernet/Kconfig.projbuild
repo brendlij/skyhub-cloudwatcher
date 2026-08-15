@@ -1,0 +1,32 @@
+menu "ESP32-P4-ETH Ethernet Configuration"
+
+    config P4_ETH_USE_INTERNAL_EMAC
+        bool "Use the internal Ethernet MAC"
+        default y
+        depends on SOC_EMAC_SUPPORTED
+        select ETH_USE_ESP32_EMAC
+
+    if P4_ETH_USE_INTERNAL_EMAC
+        config P4_ETH_PHY_IP101
+            bool "Use the IP101 Ethernet PHY"
+            default y
+
+        config P4_ETH_MDC_GPIO
+            int "MDC GPIO"
+            default 31 if IDF_TARGET_ESP32P4
+
+        config P4_ETH_MDIO_GPIO
+            int "MDIO GPIO"
+            default 52 if IDF_TARGET_ESP32P4
+
+        config P4_ETH_PHY_RESET_GPIO
+            int "PHY reset GPIO"
+            default 51 if IDF_TARGET_ESP32P4
+
+        config P4_ETH_PHY_ADDR
+            int "PHY address"
+            range -1 31
+            default 1
+    endif
+
+endmenu
